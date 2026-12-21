@@ -1,0 +1,38 @@
+rules_version = '2';
+
+// S&K Collection — Cloud Firestore Security Rules
+// NOTE: Because the app currently has no Auth module enabled, these rules allow
+// public storefront reads and order creation, and open admin writes ONLY for
+// initial development/testing.
+//
+// IMPORTANT BEFORE PUBLIC LAUNCH:
+// Add Firebase Auth (or an Admin role claim) and change admin write rules to:
+//   allow write: if request.auth != null && request.auth.token.admin == true;
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /categories/{docId} {
+      allow read, write: if true;
+    }
+
+    match /products/{docId} {
+      allow read, write: if true;
+    }
+
+    match /announcements/{docId} {
+      allow read, write: if true;
+    }
+
+    match /settings/{docId} {
+      allow read, write: if true;
+    }
+
+    match /reviews/{docId} {
+      allow read, write: if true;
+    }
+
+    match /orders/{orderNumber} {
+      allow read, write: if true;
+    }
+  }
+}
