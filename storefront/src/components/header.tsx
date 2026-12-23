@@ -9,7 +9,7 @@ import { searchProducts } from "@/lib/search";
 import { useWishlist } from "@/lib/wishlist";
 import { formatPKR, imgSrc } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
-import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
+import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon } from "./icons";
 
 type Props = { categories: Category[]; featured: Product[]; products: Product[] };
 
@@ -108,9 +108,6 @@ export function Header({ categories, featured, products }: Props) {
             <button onClick={() => setSearch(true)} className="hidden items-center gap-2 p-2 text-[12px] tracking-[0.18em] uppercase lg:flex" aria-label="Search">
               <SearchIcon /> <span className="link-underline">Search</span>
             </button>
-            <Link href="/account" className="hidden p-2 lg:block" aria-label="Account">
-              <UserIcon />
-            </Link>
             <Link href="/wishlist" className="relative hidden p-2 sm:block" aria-label={`Wishlist, ${wishCount} items`}>
               <HeartIcon />
               {wishCount > 0 && (
@@ -190,7 +187,7 @@ export function Header({ categories, featured, products }: Props) {
             ))}
           </nav>
           <div className="space-y-3 border-t border-line p-5 text-sm">
-            <Link href="/account" className="flex items-center gap-3"><UserIcon width={18} /> My Account</Link>
+            <Link href="/track" className="flex items-center gap-3"><BagIcon width={18} /> Track Order</Link>
             <Link href="/wishlist" className="flex items-center gap-3"><HeartIcon width={18} /> Wishlist</Link>
           </div>
         </aside>
