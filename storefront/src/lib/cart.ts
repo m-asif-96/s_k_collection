@@ -39,10 +39,23 @@ export function useCart() {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
 
+/** false during SSR/first paint, true once localStorage is readable. */
+export function useHydrated() {
+  return useSyncExternalStore(() => () => {}, () => true, () => false);
+}
+
 export function addToCart(line: CartLine) {
   const lines = read();
   const hit = lines.find((l) => l.productId === line.productId && l.size === line.size);
   write(hit ? lines.map((l) => (l === hit ? { ...l, qty: l.qty + line.qty } : l)) : [...lines, line]);
+}
+
+export function setQty(productId: string, size: string, qty: number) {
+  write(read().flatMap((l) => (l.productId === productId && l.size === size ? (qty > 0 ? [{ ...l, qty }] : []) : [l])));
+}
+
+export function clearCart() {
+  write([]);
 }
 
 /* Recently viewed — same storage pattern, slugs only. */
