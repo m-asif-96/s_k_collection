@@ -4,17 +4,11 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { addToCart, pushRecentlyViewed } from "@/lib/cart";
 import { discountPercent, formatPKR, site } from "@/lib/format";
+import { SIZE_CHART } from "@/lib/shop";
 import type { Product } from "@/lib/types";
 import { CloseIcon } from "../icons";
 import { WishlistButton } from "../wishlist-button";
 
-const SIZE_CHART = [
-  ["XS", "34", "38", "40"],
-  ["S", "36", "40", "40"],
-  ["M", "38", "42", "41"],
-  ["L", "40", "44", "41"],
-  ["XL", "42", "46", "42"],
-];
 
 export function BuyBox({ product: p }: { product: Product }) {
   const [size, setSize] = useState<string | null>(p.sizes.length === 1 ? p.sizes[0] : null);

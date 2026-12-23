@@ -17,3 +17,12 @@ export const normalizePhone = (raw: string) => {
   if (/^\+?923\d{9}$/.test(d)) return "0" + d.replace(/^\+?92/, "");
   return null;
 };
+
+// TODO: placeholder garment measurements (inches) — replace with S&K's real chart.
+export const SIZE_CHART = [
+  ["XS", "34", "38", "40"],
+  ["S", "36", "40", "40"],
+  ["M", "38", "42", "41"],
+  ["L", "40", "44", "41"],
+  ["XL", "42", "46", "42"],
+];

@@ -20,7 +20,7 @@ export async function Footer({ categories }: { categories: Category[] }) {
             Fashion • Style • Quality. Handpicked lawn, pret and formals, delivered across Pakistan.
           </p>
           <div className="mt-6 space-y-1 text-sm">
-            <p>{site.city}</p>
+            <p className="max-w-xs">{site.address}</p>
             <a href={`https://wa.me/${site.whatsapp}`} className="link-underline">WhatsApp {site.phone}</a>
           </div>
         </div>

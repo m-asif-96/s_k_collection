@@ -31,5 +31,8 @@ export const site = {
   whatsapp: "923004632968",
   phone: "0300-4632968",
   city: "Ferozepur Road, Lahore",
+  address: "Umar Park, Hakim Chowk, Ashiana Road Bank Stop, Ferozepur Road, Lahore",
+  managerPhone: "0308-0026786",
+  managerWhatsapp: "923080026786",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://skcollection.pk",
 };
