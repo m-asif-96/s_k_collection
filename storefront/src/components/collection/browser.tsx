@@ -47,8 +47,9 @@ function parse(q: URLSearchParams | null): Filters {
   };
 }
 
-function serialize(f: Filters) {
+function serialize(f: Filters, keep?: string | null) {
   const q = new URLSearchParams();
+  if (keep) q.set("q", keep); // search term survives filter changes
   if (f.sizes.length) q.set("size", f.sizes.join(","));
   if (f.prices.length) q.set("price", f.prices.join(","));
   if (f.cats.length) q.set("category", f.cats.join(","));
@@ -80,7 +81,7 @@ export function CollectionBrowser({ products, categories, query }: Props & { que
     setF(merged);
     setShown(PAGE);
     if (query) {
-      const qs = serialize(merged);
+      const qs = serialize(merged, query.get("q"));
       router.replace(qs ? `${pathname}?${qs}` : pathname, { scroll: false });
     }
   };

@@ -5,7 +5,8 @@ import { useEffect, useState } from "react";
 import { addToCart, pushRecentlyViewed } from "@/lib/cart";
 import { discountPercent, formatPKR, site } from "@/lib/format";
 import type { Product } from "@/lib/types";
-import { CloseIcon, HeartIcon } from "../icons";
+import { CloseIcon } from "../icons";
+import { WishlistButton } from "../wishlist-button";
 
 const SIZE_CHART = [
   ["XS", "34", "38", "40"],
@@ -99,9 +100,7 @@ export function BuyBox({ product: p }: { product: Product }) {
         >
           {soldOut ? "Sold Out" : added ? "Added to Bag ✓" : "Add to Bag"}
         </button>
-        <button className="border border-line px-4 transition-colors hover:border-ink" aria-label="Add to wishlist">
-          <HeartIcon />
-        </button>
+        <WishlistButton slug={p.slug} name={p.name} variant="box" />
       </div>
       <a
         href={`https://wa.me/${site.whatsapp}?text=${waText}`}

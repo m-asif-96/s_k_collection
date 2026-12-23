@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { discountPercent, formatPKR, imgSrc } from "@/lib/format";
 import type { Product } from "@/lib/types";
+import { WishlistButton } from "./wishlist-button";
 
 export function ProductCard({ product: p, priority = false }: { product: Product; priority?: boolean }) {
   const off = discountPercent(p.price, p.salePrice);
@@ -28,6 +29,7 @@ export function ProductCard({ product: p, priority = false }: { product: Product
             className="object-cover opacity-0 transition-opacity duration-700 group-hover:opacity-100"
           />
         )}
+        <WishlistButton slug={p.slug} name={p.name} />
         <div className="absolute top-3 left-3 flex flex-col gap-1.5">
           {p.isNewArrival && <span className="bg-white px-2 py-1 text-[10px] tracking-[0.18em] uppercase">New</span>}
           {off > 0 && <span className="bg-sale px-2 py-1 text-[10px] tracking-[0.18em] text-white uppercase">-{off}%</span>}

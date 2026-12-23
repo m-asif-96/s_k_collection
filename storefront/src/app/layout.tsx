@@ -45,7 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="min-h-screen">
         <AnnouncementBar items={announcements} />
-        <Header categories={categories} featured={products.filter((p) => p.isNewArrival).slice(0, 2)} />
+        <Header categories={categories} featured={products.filter((p) => p.isNewArrival).slice(0, 2)} products={products} />
         <main>{children}</main>
         <Footer categories={categories} />
       </body>

@@ -5,13 +5,15 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useCart } from "@/lib/cart";
+import { searchProducts } from "@/lib/search";
+import { useWishlist } from "@/lib/wishlist";
 import { formatPKR, imgSrc } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
 import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
 
-type Props = { categories: Category[]; featured: Product[] };
+type Props = { categories: Category[]; featured: Product[]; products: Product[] };
 
-export function Header({ categories, featured }: Props) {
+export function Header({ categories, featured, products }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const isHome = pathname === "/";
@@ -21,6 +23,9 @@ export function Header({ categories, featured }: Props) {
   const [search, setSearch] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const bagCount = useCart().reduce((n, l) => n + l.qty, 0);
+  const wishCount = useWishlist().length;
+  const [term, setTerm] = useState("");
+  const suggestions = term.trim().length > 1 ? searchProducts(products, term).slice(0, 4) : [];
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -106,8 +111,13 @@ export function Header({ categories, featured }: Props) {
             <Link href="/account" className="hidden p-2 lg:block" aria-label="Account">
               <UserIcon />
             </Link>
-            <Link href="/wishlist" className="hidden p-2 sm:block" aria-label="Wishlist">
+            <Link href="/wishlist" className="relative hidden p-2 sm:block" aria-label={`Wishlist, ${wishCount} items`}>
               <HeartIcon />
+              {wishCount > 0 && (
+                <span className={`absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] ${solid ? "bg-ink text-white" : "bg-white text-ink"}`}>
+                  {wishCount}
+                </span>
+              )}
             </Link>
             <Link href="/cart" className="relative -mr-2 p-2" aria-label={`Shopping bag, ${bagCount} items`}>
               <BagIcon />
@@ -202,10 +212,34 @@ export function Header({ categories, featured }: Props) {
           >
             <label htmlFor="q" className="eyebrow text-stone">What are you looking for?</label>
             <div className="mt-4 flex items-center border-b border-ink pb-3">
-              <input ref={searchRef} id="q" name="q" placeholder="Lawn, velvet, abaya…" className="w-full bg-transparent font-serif text-3xl outline-none placeholder:text-stone/50 md:text-5xl" />
+              <input ref={searchRef} id="q" name="q" value={term} onChange={(e) => setTerm(e.target.value)} autoComplete="off" placeholder="Lawn, velvet, abaya…" className="w-full bg-transparent font-serif text-3xl outline-none placeholder:text-stone/50 md:text-5xl" />
               <SearchIcon width={28} height={28} />
             </div>
           </form>
+          {suggestions.length > 0 && (
+            <div className="mt-10">
+              <p className="eyebrow mb-5 text-stone">Products</p>
+              <ul className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                {suggestions.map((p) => (
+                  <li key={p.id}>
+                    <Link href={`/products/${p.slug}`} className="group block">
+                      <div className="relative aspect-[3/4] overflow-hidden bg-sand">
+                        <Image src={imgSrc(p.image)} alt={p.name} fill sizes="200px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
+                      </div>
+                      <p className="mt-2 text-sm leading-snug">{p.name}</p>
+                      <p className="text-sm text-stone">{formatPKR(p.salePrice ?? p.price)}</p>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <Link href={`/search?q=${encodeURIComponent(term.trim())}`} className="link-underline mt-6 inline-block text-[12px] tracking-[0.2em] uppercase">
+                See all results for “{term.trim()}”
+              </Link>
+            </div>
+          )}
+          {term.trim().length > 1 && !suggestions.length && (
+            <p className="mt-10 text-stone">No products found for “{term.trim()}”. Try “lawn”, “velvet” or “abaya”.</p>
+          )}
           <p className="eyebrow mt-10 mb-4 text-stone">Popular</p>
           <div className="flex flex-wrap gap-2">
             {categories.map((c) => (
