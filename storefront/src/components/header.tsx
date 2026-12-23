@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { useCart } from "@/lib/cart";
 import { formatPKR, imgSrc } from "@/lib/format";
 import type { Category, Product } from "@/lib/types";
 import { BagIcon, ChevronIcon, CloseIcon, HeartIcon, MenuIcon, SearchIcon, UserIcon } from "./icons";
@@ -19,6 +20,7 @@ export function Header({ categories, featured }: Props) {
   const [drawer, setDrawer] = useState(false);
   const [search, setSearch] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
+  const bagCount = useCart().reduce((n, l) => n + l.qty, 0);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -107,8 +109,13 @@ export function Header({ categories, featured }: Props) {
             <Link href="/wishlist" className="hidden p-2 sm:block" aria-label="Wishlist">
               <HeartIcon />
             </Link>
-            <Link href="/cart" className="-mr-2 p-2" aria-label="Shopping bag">
+            <Link href="/cart" className="relative -mr-2 p-2" aria-label={`Shopping bag, ${bagCount} items`}>
               <BagIcon />
+              {bagCount > 0 && (
+                <span className={`absolute top-0.5 right-0 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[9px] ${solid ? "bg-ink text-white" : "bg-white text-ink"}`}>
+                  {bagCount}
+                </span>
+              )}
             </Link>
           </div>
         </div>
